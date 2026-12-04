@@ -1,6 +1,8 @@
 import { useReveal } from '../../../hooks/useReveal';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import { Button } from '../../ui/Button';
+import photoJpg from '../../../assets/thiago.jpg';
+import photoWebp from '../../../assets/thiago.webp';
 import styles from './Hero.module.css';
 import { delay } from '../../../lib/style';
 
@@ -23,8 +25,10 @@ export function Hero() {
         </div>
       </div>
       <div className={`${styles.picture} rv`} ref={reveal} style={delay(.12)}>
-        {/* Lugar da foto: troque o monograma por <img> quando tiver a imagem. */}
-        <div className={styles.photo} aria-hidden="true"><b>TA</b></div>
+        <picture className={styles.photo}>
+          <source srcSet={photoWebp} type="image/webp" />
+          <img src={photoJpg} width={704} height={880} alt={s.photoAlt} fetchPriority="high" decoding="async" />
+        </picture>
         <div className={styles.caption}><span>{s.place}</span><span>UTC−4</span></div>
       </div>
     </section>

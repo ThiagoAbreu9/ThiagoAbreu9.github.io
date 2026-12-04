@@ -12,13 +12,13 @@
 .lead { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.55; color: var(--mute); max-width: 560px; margin: 0 0 var(--space-5); }
 .lead b { color: var(--blue); font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--sky); overflow: hidden; display: grid; place-items: center; }
-.photo::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--beige); opacity: .9; animation: drift 14s ease-in-out infinite alternate; }
-@keyframes drift { 0% { transform: translate(-30%, -25%); } 100% { transform: translate(30%, 30%); } }
-.photo b { position: relative; font: 600 clamp(64px, 9vw, 120px)/1 var(--font); letter-spacing: -.04em; color: var(--sky-ink); }
-.caption { display: flex; justify-content: space-between; font: 14px var(--mono); color: var(--mute); margin-top: 14px; }
+.photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--sky); box-shadow: 16px 16px 0 var(--beige); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.2s var(--ease); }
+.picture:hover .photo img { transform: scale(1.03); }
+.caption { display: flex; justify-content: space-between; font: 14px var(--mono); color: var(--mute); margin-top: 28px; padding-right: 16px; }
 @media (max-width: 860px) {
   .text, .picture { grid-column: 1 / -1; }
   .picture { order: -1; max-width: 300px; }
-  .photo { aspect-ratio: 1; }
+  .photo { aspect-ratio: 1; box-shadow: 12px 12px 0 var(--beige); }
+  .photo img { object-position: 50% 22%; }
 }
