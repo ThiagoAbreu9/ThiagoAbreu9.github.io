@@ -1,0 +1,8 @@
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.grid h3 { font-size: 18px; font-weight: 600; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.grid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.grid li { font-size: 15px; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 6px 14px; transition: transform .2s var(--ease), border-color .2s; }
+.grid li:hover { transform: translateY(-2px); border-color: var(--blue); }
+.grid li.main { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.note { font-size: 15px; color: var(--mute); margin-top: var(--space-4); }
+@media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }

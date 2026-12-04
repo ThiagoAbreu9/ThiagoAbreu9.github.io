@@ -1,0 +1,18 @@
+.card { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+.featured { grid-column: 1 / -1; }
+.cover { position: relative; height: 150px; border-radius: var(--radius-md); display: grid; place-items: center; padding: var(--space-3); text-align: center; overflow: hidden; transition: transform .4s var(--ease); }
+.featured .cover { height: 200px; }
+.card:hover .cover { transform: translateY(-6px); }
+.sky { background: var(--sky); color: var(--sky-ink); }
+.beige { background: var(--beige); color: var(--on-beige); }
+.navy { background: var(--navy); color: #ADD0FF; }
+.stack { font: 500 15px/1.6 var(--mono); }
+.featured .stack { font-size: 17px; }
+.badge { position: absolute; top: var(--space-2); left: var(--space-2); font: 500 13px var(--font); background: var(--bg); color: var(--ink); border-radius: var(--radius-pill); padding: 4px 12px; }
+.card h3 { display: flex; gap: 8px; align-items: baseline; margin: 8px 0 0; font-size: 20px; font-weight: 600; transition: color .2s; }
+.card h3 small { margin-left: auto; font: 400 14px var(--mono); color: var(--mute); }
+.card:hover h3 { color: var(--blue); }
+.featured h3 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -.02em; }
+.card p { margin: 0; color: var(--mute); font-size: 17px; }
+.featured p { color: var(--ink); font-size: 19px; max-width: 640px; }
+@media (max-width: 700px) { .cover, .featured .cover { height: 140px; } }

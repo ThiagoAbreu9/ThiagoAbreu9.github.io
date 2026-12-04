@@ -1,0 +1,31 @@
+/* Tokens de design: paleta "Home blue" com bege. light-dark() segue o tema do sistema. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FFFFFF, #0C1626);
+  --ink: light-dark(#14243A, #E9EEF6);
+  --mute: light-dark(#56627A, #9DABC2);
+  --line: light-dark(#E3E8F0, #22324A);
+  --soft: light-dark(#F4F7FC, #12203A);
+  --blue: light-dark(#003E8F, #ADD0FF);
+  --on-blue: light-dark(#FFFFFF, #0C1626);
+  --sky: light-dark(#ADD0FF, #1B3356);
+  --sky-ink: light-dark(#003E8F, #ADD0FF);
+  --ochre: light-dark(#8F5E01, #E3C79A);
+  --beige: light-dark(#EADFCB, #3A3226);
+  --on-beige: light-dark(#4F3B15, #EFE6D8);
+  --navy: #14243A;
+  --success: #1F9D63;
+
+  --font: Geist, system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(72px, 10vw, 120px);
+  --max: 1200px;
+
+  --radius-pill: 999px; --radius-lg: 24px; --radius-md: 16px; --radius-sm: 8px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }

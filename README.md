@@ -1,21 +1,57 @@
 # thiagoabreu9.github.io
 
-Meu portfólio: o que estou construindo, o roadmap do que estou estudando e os próximos vídeos do canal no YouTube. Inglês como idioma padrão, com opção de português.
+Meu portfólio: o que estou construindo, o roadmap do que estou estudando e os próximos vídeos do canal no YouTube. Inglês como padrão, com opção de português.
 
-Site: https://thiagoabreu9.github.io
+**Site:** https://thiagoabreu9.github.io
 
-## Como atualizar
+Feito com **React 19 + TypeScript + Vite**. O HTML é pré-renderizado no build (abre rápido e funciona sem JavaScript) e depois o React assume no navegador para a troca de idioma, as abas do roadmap e as animações.
 
-1. Edite o conteúdo em `site.js` (as listas `NOW`, `RM`, `PJ`, `VD`, `XP`, `STK` e os textos em `T`, sempre em pares `[inglês, português]`).
-2. Para mudar layout ou estilo, edite `src/template.html`.
-3. Rode `node build.mjs` (Node 18+, sem dependências). Ele gera o `index.html` já com o conteúdo em inglês e a data de atualização.
-4. Faça commit e push na `main`. O GitHub Pages publica em cerca de um minuto.
+## Rodando
 
-O `index.html` gerado funciona mesmo sem JavaScript. No navegador, o `site.js` cuida da troca de idioma, das abas do roadmap e das animações.
+```bash
+npm install
+npm run dev        # desenvolvimento em http://localhost:5173
+npm test           # testes (Vitest)
+npm run build      # checa tipos, gera dist/client e pré-renderiza o HTML
+npm run preview    # serve o build em http://localhost:4173
+```
+
+## Como atualizar o conteúdo
+
+Todo o conteúdo fica em `src/content/`, um arquivo por seção. Textos bilíngues são pares `t2('inglês', 'português')`; nomes iguais nos dois idiomas são strings simples.
+
+| Arquivo | O que muda |
+| --- | --- |
+| `now.ts` | Seção Now (o primeiro item fica em destaque) |
+| `roadmap.ts` | Trilhas, módulos e estado de cada tópico: `done`, `now`, `next` |
+| `projects.ts` | Projetos (`featured: true` ocupa a largura toda) |
+| `videos.ts` | Próximos vídeos e estado: `script`, `rec`, `plan` |
+| `experience.ts` | Linha do tempo da seção About |
+| `stack.ts` | Tecnologias (`main: true` destaca) |
+| `links.ts` | Links do rodapé (sem `url` = "em breve") |
+
+Textos fixos da interface (títulos, botões) ficam em `src/i18n/strings.ts`. Os testes falham se faltar uma tradução.
+
+Depois de editar, faça commit na `main`: o GitHub Actions roda os testes, faz o build e publica no GitHub Pages.
 
 ## Estrutura
 
-- `src/template.html` — layout, estilos e marcadores `{{...}}`
-- `site.js` — conteúdo, funções que montam o HTML e o comportamento no navegador
-- `build.mjs` — junta os dois e escreve o `index.html`
-- `index.html` — arquivo publicado (gerado, não edite à mão)
+```
+src/
+├── App.tsx                  # monta as seções na ordem da página
+├── main.tsx                 # entrada do navegador (hydrate)
+├── entry-server.tsx         # entrada do build para pré-renderizar
+├── content/                 # dados do site (um arquivo por seção) + tipos
+├── i18n/                    # LanguageContext (EN/PT) e textos da interface
+├── hooks/                   # useReveal, useActiveSection, usePersistentState
+├── lib/                     # formatação de data e helper de estilo
+├── styles/                  # tokens de design e estilos globais
+└── components/
+    ├── layout/              # Header, Footer, Section (rótulo + título + conteúdo)
+    ├── ui/                  # Button, LanguageSwitch, StateBadge
+    └── sections/            # Hero, Now, Roadmap/, Projects/, Videos, About/, Stack, Follow
+scripts/prerender.mjs        # injeta o HTML renderizado no index.html do build
+.github/workflows/deploy.yml # testes + build + deploy no GitHub Pages
+```
+
+Cada componente tem o seu `*.module.css` ao lado. Cores, fontes e espaçamentos vêm de variáveis em `src/styles/tokens.css`.
