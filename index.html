@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-updated="2026-12-04T22:21:00.391Z">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Thiago Abreu, Full Stack Software Engineer in Manaus, Brazil. Follow what I'm building, studying and my upcoming YouTube videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.SITE_READY)document.documentElement.classList.remove('js')},3000)</script>
 <style>
 /* VOICE: calm and confident, a developer speaking in first person
    IDEA: an editorial portfolio with lots of air; section label on the left, content on the right
@@ -30,7 +30,7 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}.btn.o:hover{border-color:var(--ink)}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:860px){.sec>h2,.sec>.body{grid-column:1/-1}}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr);column-gap:0}.sec>h2,.sec>.body{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -39,7 +39,7 @@ a{color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:72px}
-.logo{font-weight:600;font-size:18px;text-decoration:none}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-decoration:none}
 .logo::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blue);box-shadow:5px 5px 0 var(--beige);margin-right:12px;vertical-align:1px}
 .right{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .menu{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}
@@ -47,9 +47,9 @@ a{color:inherit}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .menu a:hover{color:var(--ink)}.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}.menu a.on{color:var(--ink)}
 .lang{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px}
-.lang button{border:0;background:transparent;color:var(--mute);font:600 13px var(--mono);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:36px;min-width:44px}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 13px var(--mono);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:44px;min-width:48px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:720px){.menu{display:none}}
+@media(max-width:720px){.top .wrap{padding-top:8px}.menu{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none;margin-inline:calc(-1 * clamp(20px,5vw,48px));padding-inline:clamp(20px,5vw,48px)}.menu::-webkit-scrollbar{display:none}.menu a{white-space:nowrap;padding:12px 0;flex:none}.right{display:contents}}
 
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:40px;align-items:center;padding-block:clamp(48px,9vw,120px)}
 .hero .txt{grid-column:1/8}.hero .pic{grid-column:8/13}
@@ -73,42 +73,42 @@ h1.in span,.in h1 span{background-size:100% 28%}
 <header class="top"><div class="wrap">
   <a class="logo" href="#">Thiago Abreu</a>
   <div class="right">
-    <nav class="menu"><a href="#now" data-t="nNow"></a><a href="#roadmap">Roadmap</a><a href="#projects" data-t="nProj"></a><a href="#videos" data-t="nVid"></a><a href="#about" data-t="nAbout"></a><a href="#follow" data-t="nFollow"></a></nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="pt" aria-pressed="false">PT</button></div>
+    <nav class="menu" data-aria="menu" aria-label="Sections"><a href="#now" data-t="nNow">Now</a><a href="#roadmap">Roadmap</a><a href="#projects" data-t="nProj">Projects</a><a href="#videos" data-t="nVid">Videos</a><a href="#about" data-t="nAbout">About</a><a href="#follow" data-t="nFollow">Follow</a></nav>
+    <div class="lang" role="group" data-aria="lang" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="pt" aria-pressed="false">PT</button></div>
   </div>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <div class="txt">
-      <span class="st rv"><i></i><span data-t="status"></span></span>
-      <h1 class="rv" style="--d:.08s" data-h="h1"></h1>
-      <p class="lead rv" style="--d:.16s" data-h="lead"></p>
-      <div class="acts rv" style="--d:.24s"><a class="btn" href="#roadmap" data-t="cta1"></a><a class="btn o" href="#videos" data-t="cta2"></a></div>
+      <span class="st rv"><i></i><span data-t="status">Building in public · updated weekly</span></span>
+      <h1 class="rv" style="--d:.08s" data-h="h1">Follow what I’m <span>building and learning.</span></h1>
+      <p class="lead rv" style="--d:.16s" data-h="lead">I’m Thiago, a Software Engineer at CESAR in Manaus, Brazil. Here I log my projects with <b>React, TypeScript and Node.js</b>, the roadmap of what I’m studying and the videos I’m about to publish on YouTube.</p>
+      <div class="acts rv" style="--d:.24s"><a class="btn" href="#roadmap" data-t="cta1">See the roadmap</a><a class="btn o" href="#videos" data-t="cta2">Upcoming videos</a></div>
     </div>
     <div class="pic rv" style="--d:.12s">
       <div class="ph" aria-hidden="true"><b>TA</b></div>
-      <div class="cap"><span data-t="place"></span><span>UTC−4</span></div>
+      <div class="cap"><span data-t="place">Manaus, Brazil</span><span>UTC−4</span></div>
     </div>
   </section>
 
 <style>
-.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .now div{border-top:1px solid var(--line);padding-top:20px}
 .now div:first-child{grid-column:1/-1;border-top:3px solid var(--blue);padding-top:24px}
 .now div:first-child p{font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
 .now div:first-child small{color:var(--blue);font-weight:500}
 .now small{display:block;font:14px var(--mono);color:var(--mute);margin-bottom:10px}
-.now p{margin:0;font-size:19px;line-height:1.5}
+.now p{margin:0;font-size:18px;line-height:1.5}
 .upd{font-size:15px;color:var(--mute);margin-top:40px}
 @media(max-width:600px){.now{grid-template-columns:minmax(0,1fr)}}
 </style>
   <section class="sec" id="now">
-    <h2 data-t="nNow"></h2>
+    <h2 data-t="nNow">Now</h2>
     <div class="body">
-      <p class="h rv" data-t="nowH"></p>
-      <div class="now" id="nowl"></div>
-      <p class="upd rv" data-h="upd"></p>
+      <p class="h rv" data-t="nowH">What I’m focused on this month.</p>
+      <div class="now" id="nowl"><div class="rv" style="--d:0s"><small>Building</small><p>New features for the Lily’s Club platform, like “invite friends” with a discount on the next meetup.</p></div><div class="rv" style="--d:0.06s"><small>Studying</small><p>UFAM’s Web Academy: Express, containers, testing and continuous deployment. Plus English toward C1.</p></div><div class="rv" style="--d:0.12s"><small>Freelance</small><p>A WhatsApp CRM for a client: lead funnel, follow-ups and sales metrics.</p></div><div class="rv" style="--d:0.18s"><small>Recording</small><p>The channel’s first videos, showing the behind the scenes of my projects.</p></div></div>
+      <p class="upd rv" id="upd">Updated <time datetime="2026-12-04T22:21:00.391Z">December 4, 2026</time> · inspired by <a href="https://nownownow.com/about">/now pages</a></p>
     </div>
   </section>
 
@@ -119,7 +119,7 @@ h1.in span,.in h1 span{background-size:100% 28%}
 .prog{display:flex;align-items:center;gap:16px;font-size:16px;color:var(--mute);margin-bottom:40px}
 .prog div{flex:1;height:8px;background:var(--sky);border-radius:4px;overflow:hidden}
 .prog b{display:block;height:100%;background:var(--blue);transition:width .9s var(--ease)}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px 32px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px 32px}
 .mod{animation:up .5s var(--ease) both;animation-delay:var(--d,0s)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .mod h3{font-size:21px;font-weight:600;margin:0 0 16px;padding-bottom:12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
@@ -135,17 +135,18 @@ h1.in span,.in h1 span{background-size:100% 28%}
   <section class="sec" id="roadmap">
     <h2>Roadmap</h2>
     <div class="body">
-      <p class="h rv" data-t="rmH"></p>
-      <div class="seg rv" role="tablist" id="seg"></div>
-      <div class="prog rv"><div><b id="pb" style="width:0"></b></div><span id="pt"></span></div>
-      <div class="mods" id="mods"></div>
+      <p class="h rv" data-t="rmH">Where I’m heading, and what’s already behind me.</p>
+      <div class="seg rv" role="tablist" id="seg" aria-label="Roadmap"><button type="button" role="tab" id="tab-0" aria-controls="mods" aria-selected="true" tabindex="0" data-i="0">My journey</button><button type="button" role="tab" id="tab-1" aria-controls="mods" aria-selected="false" tabindex="-1" data-i="1">Web Academy</button><button type="button" role="tab" id="tab-2" aria-controls="mods" aria-selected="false" tabindex="-1" data-i="2">Full-stack</button></div>
+      <div class="prog rv"><div><b id="pb" style="width:42%"></b></div><span id="pt" aria-live="polite">5 of 12 done</span></div>
+      <div class="mods" id="mods" role="tabpanel" aria-labelledby="tab-0"><div class="mod" style="--d:0s"><h3>Foundation<small>3/4</small></h3><div class="it done"><span>Android internship at CESAR</span><em>done</em></div><div class="it done"><span>Computer Engineering degree</span><em>done</em></div><div class="it done"><span>English B2</span><em>done</em></div><div class="it next"><span>English C1</span><em>later</em></div></div><div class="mod" style="--d:0.08s"><h3>Proof of work<small>1/4</small></h3><div class="it done"><span>Lily’s Club live</span><em>done</em></div><div class="it now"><span>Invite friends on Lily’s</span><em>now</em></div><div class="it now"><span>This website</span><em>now</em></div><div class="it next"><span>Open source project</span><em>later</em></div></div><div class="mod" style="--d:0.16s"><h3>Career<small>1/4</small></h3><div class="it done"><span>Software Engineer at CESAR</span><em>done</em></div><div class="it now"><span>YouTube channel live</span><em>now</em></div><div class="it next"><span>Ten videos published</span><em>later</em></div><div class="it next"><span>My own product</span><em>later</em></div></div></div>
     </div>
   </section>
 
 <style>
 .pjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
 .pj{text-decoration:none;display:flex;flex-direction:column;gap:12px}
-.pj .img{aspect-ratio:16/10;border-radius:16px;display:grid;place-items:center;font:600 clamp(22px,3vw,34px) Geist,sans-serif;letter-spacing:-.02em;transition:transform .4s var(--ease);position:relative;overflow:hidden}
+.pj .img{height:150px;border-radius:16px;display:grid;place-items:center;padding:24px;text-align:center;transition:transform .4s var(--ease);position:relative;overflow:hidden}
+.stk-line{font:500 15px var(--mono);letter-spacing:0;line-height:1.6}
 .pj:nth-child(1) .img{background:var(--sky);color:var(--skyink)}
 .pj:nth-child(2) .img{background:var(--beige);color:var(--onbeige)}
 .pj:nth-child(3) .img{background:var(--navy);color:#ADD0FF}
@@ -155,38 +156,36 @@ h1.in span,.in h1 span{background-size:100% 28%}
 .pj h3 span{font:14px var(--mono);color:var(--mute);font-weight:400;align-self:center}
 .pj p{margin:0;color:var(--mute);font-size:17px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute)}
-.pj.wide{grid-column:1/-1}.pj.wide .img{aspect-ratio:21/9}
+.pj.wide{grid-column:1/-1}.pj.wide .img{height:200px}.pj.wide .stk-line{font-size:17px}
 .pj.wide h3{font-size:clamp(26px,2.8vw,34px);letter-spacing:-.02em}.pj.wide p{font-size:19px;color:var(--ink);max-width:640px}
 .badge{position:absolute;top:16px;left:16px;font:500 13px Geist,sans-serif;letter-spacing:0;background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px}
-@media(max-width:700px){.pjs{grid-template-columns:minmax(0,1fr)}.pj.wide .img{aspect-ratio:16/10}}
+@media(max-width:700px){.pjs{grid-template-columns:minmax(0,1fr)}.pj.wide .img,.pj .img{height:140px}}
 </style>
   <section class="sec" id="projects">
-    <h2 data-t="nProj"></h2>
+    <h2 data-t="nProj">Projects</h2>
     <div class="body">
-      <p class="h rv" data-t="pjH"></p>
-      <div class="pjs" id="pjs"></div>
+      <p class="h rv" data-t="pjH">Recent work, with the stack behind each one.</p>
+      <div class="pjs" id="pjs"><a class="pj rv wide" style="--d:0s" href="https://www.lilybookclub.com.br"><div class="img"><span class="badge">Featured</span><span class="stk-line">React · Node.js · Prisma · Supabase · Vercel</span></div><h3>Lily’s Club ↗<span>2026</span></h3><p>Website and platform for an in-person book club in Manaus: book of the month, past reads, FAQ, login and a meetup registration system with its own API.</p></a><a class="pj rv" style="--d:0.08s" href="#about"><div class="img"><span class="stk-line">React · TypeScript · REST</span></div><h3>AI-powered web app ↗<span>2025</span></h3><p>Real-time predictive charts that support business decisions. Built at CESAR, private code.</p></a><a class="pj rv" style="--d:0.16s" href="https://github.com/ThiagoAbreu9"><div class="img"><span class="stk-line">React · TypeScript · Mendix</span></div><h3>React components for Mendix ↗<span>2026</span></h3><p>Custom widgets for data-heavy enterprise apps: an accordion and a filterable column selector.</p></a></div>
     </div>
   </section>
 
 <style>
-.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:40px 32px}
-.vd{display:flex;flex-direction:column;gap:12px}
-.th{aspect-ratio:16/9;border-radius:12px;background:var(--soft);border:1px solid var(--line);position:relative;overflow:hidden}
-.th::before{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:16px solid var(--blue);border-top:10px solid transparent;border-bottom:10px solid transparent;opacity:.85;transition:transform .3s var(--ease)}
-.th::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--sky) 45%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s var(--ease) infinite;animation-delay:var(--d,0s)}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-.vd:hover .th::before{transform:scale(1.2)}
-.vd h3{margin:0;font-size:18px;font-weight:500;line-height:1.4}
-.vd small{font:14px var(--mono);color:var(--mute)}
-.vd small b{font-weight:500;color:var(--onbeige);background:var(--beige);border-radius:999px;padding:2px 10px}
-.vg .vd:first-child{grid-column:span 2}.vg .vd:first-child h3{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.015em}
-@media(max-width:700px){.vg .vd:first-child{grid-column:auto}}
+.vdp{font-size:19px;color:var(--mute);margin:-32px 0 40px;max-width:620px}
+.vl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.vl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.vl .n{font:14px var(--mono);color:var(--mute)}
+.vl .vt{font-size:18px}
+.vl li:first-child{padding-block:24px}.vl li:first-child .vt{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em}
+.vs{font:500 13px var(--mono);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vs.script,.vs.rec{background:var(--beige);color:var(--onbeige)}.vs.plan{color:var(--mute);border:1px solid var(--line)}
+@media(max-width:600px){.vl li{grid-template-columns:32px minmax(0,1fr)}.vl .vs{grid-column:2;justify-self:start}}
 </style>
   <section class="sec" id="videos">
-    <h2 data-t="nVid"></h2>
+    <h2 data-t="nVid">Videos</h2>
     <div class="body">
-      <p class="h rv" data-t="vdH"></p>
-      <div class="vg" id="vg"></div>
+      <p class="h rv" data-t="vdH">Coming soon on YouTube.</p>
+      <p class="vdp rv" data-t="vdP">Behind the scenes of my projects, with React, TypeScript and Node. The channel launches soon.</p>
+      <ol class="vl" id="vds"><li class="rv" style="--d:0s"><span class="n">01</span><span class="vt">How I built the Lily’s Club platform</span><b class="vs script">scripting</b></li><li class="rv" style="--d:0.05s"><span class="n">02</span><span class="vt">From Android to React: what changed in my career</span><b class="vs rec">recording</b></li><li class="rv" style="--d:0.1s"><span class="n">03</span><span class="vt">Reusable React components with TypeScript and Vite</span><b class="vs plan">planned</b></li><li class="rv" style="--d:0.15000000000000002s"><span class="n">04</span><span class="vt">An event registration API with Node.js and Prisma</span><b class="vs plan">planned</b></li><li class="rv" style="--d:0.2s"><span class="n">05</span><span class="vt">What I’m learning at UFAM’s Web Academy</span><b class="vs plan">planned</b></li><li class="rv" style="--d:0.25s"><span class="n">06</span><span class="vt">My development setup for 2027</span><b class="vs plan">planned</b></li></ol>
     </div>
   </section>
 
@@ -196,12 +195,12 @@ h1.in span,.in h1 span{background-size:100% 28%}
 .xi time{font:15px var(--mono);color:var(--mute);padding-top:4px}
 .xi h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
 .xi:first-child h3{font-size:clamp(24px,2.6vw,30px)}
-.xi h3 span{color:var(--ochre);font-weight:500}
+.xi h3 span{color:var(--ochre);font-weight:400;font-size:.75em;white-space:nowrap}
 .xi .where{margin:4px 0 14px;color:var(--mute);font-size:16px}
 .xi ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .xi li{font-size:17px}
 @media(max-width:700px){.xi{grid-template-columns:minmax(0,1fr)}}
-.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 32px}
+.stk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}@media(max-width:600px){.stk{grid-template-columns:minmax(0,1fr)}}
 .stk h3{font-size:18px;font-weight:600;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .stk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .stk li{font-size:15px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:transform .2s var(--ease),border-color .2s}
@@ -210,19 +209,19 @@ h1.in span,.in h1 span{background-size:100% 28%}
 .note{font-size:15px;color:var(--mute);margin-top:32px}
 </style>
   <section class="sec" id="about">
-    <h2 data-t="nAbout"></h2>
+    <h2 data-t="nAbout">About</h2>
     <div class="body">
-      <p class="h rv" data-t="abH"></p>
-      <div id="xp"></div>
+      <p class="h rv" data-t="abH">Where I come from: four years at CESAR, from the operating system to the browser.</p>
+      <div id="xp"><article class="xi rv"><time>Aug 2024 – now</time><div><h3>Software Engineer <span>· React, TypeScript, Node.js</span></h3><p class="where">CESAR · full-time · hybrid</p><ul><li>Built from scratch an AI-integrated web app with real-time predictive charts that support business decisions.</li><li>Developed React components for enterprise Mendix apps with large datasets, improving navigation and filtering.</li><li>Built reusable UI components with React, TypeScript and Vite, cutting duplicated code and speeding up delivery.</li><li>Integrated REST APIs and application state in an agile team, with Jira and GitLab.</li></ul></div></article><article class="xi rv"><time>Aug 2022 – Aug 2024</time><div><h3>Software Engineering Intern <span>· Android, Java, Kotlin</span></h3><p class="where">CESAR · internship</p><ul><li>Developed and maintained embedded Android framework components at the operating-system level.</li><li>Shipped changes through Gerrit code review, following the platform’s quality standards.</li></ul></div></article><article class="xi rv"><time>2026 – 2027</time><div><h3>Web Academy <span>· full-stack training</span></h3><p class="where">IComp/UFAM in partnership with Motorola</p><ul><li>Hands-on training in HTML, CSS, JavaScript, TypeScript, Node.js, Express, React, databases, REST APIs, containers, testing and continuous deployment, ending with a guided project.</li></ul></div></article><article class="xi rv"><time>graduated 2026</time><div><h3>Computer Engineering</h3><p class="where">Federal University of Amazonas (UFAM)</p></div></article></div>
     </div>
   </section>
 
   <section class="sec" id="stack">
     <h2>Stack</h2>
     <div class="body">
-      <p class="h rv" data-t="stH"></p>
-      <div class="stk" id="stk"></div>
-      <p class="note rv" data-t="stN"></p>
+      <p class="h rv" data-t="stH">The languages and tools I use every day.</p>
+      <div class="stk" id="stk"><div class="rv" style="--d:0s"><h3>Languages</h3><ul><li class="k">TypeScript</li><li class="k">JavaScript</li><li>Java</li><li>Kotlin</li><li>SQL</li><li>HTML &amp; CSS</li></ul></div><div class="rv" style="--d:0.06s"><h3>Front-end</h3><ul><li class="k">React</li><li>Vite</li><li>State management</li><li>Bootstrap</li><li>Mendix</li></ul></div><div class="rv" style="--d:0.12s"><h3>Back-end</h3><ul><li class="k">Node.js</li><li>Express</li><li>REST APIs</li><li>Prisma</li><li>PostgreSQL</li><li>Supabase</li></ul></div><div class="rv" style="--d:0.18s"><h3>Delivery</h3><ul><li>Git, GitLab &amp; Gerrit</li><li>Docker</li><li>Testing</li><li>CI/CD</li><li>Vercel</li><li>Scrum &amp; Jira</li></ul></div></div>
+      <p class="note rv" data-t="stN">Highlighted: what I use the most today.</p>
     </div>
   </section>
 
@@ -231,186 +230,24 @@ h1.in span,.in h1 span{background-size:100% 28%}
 #follow>h2{color:#EADFCB}
 .ct{font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0 0 16px}
 .ctp{margin:0 0 40px;font-size:19px;color:rgba(255,255,255,.8);max-width:560px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:1px solid rgba(173,208,255,.22)}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(173,208,255,.22)}
 .links a{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(173,208,255,.22);text-decoration:none;font-size:18px;margin-right:32px;transition:color .2s,padding .3s var(--ease)}
 .links a:hover{color:#EADFCB;padding-left:6px}
+.links .soon{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(173,208,255,.22);font-size:18px;margin-right:32px;color:rgba(255,255,255,.55)}.links .soon em{font:normal 13px var(--mono);align-self:center}
+@media(max-width:600px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links a,.links .soon{margin-right:20px}}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:40px;font-size:15px;color:var(--mute)}
 </style>
   <section class="sec" id="follow">
-    <h2 data-t="nFollow"></h2>
+    <h2 data-t="nFollow">Follow</h2>
     <div class="body">
-      <p class="ct rv" data-t="ctH"></p>
-      <p class="ctp rv" data-t="ctP"></p>
-      <div class="links rv"><a href="https://github.com/ThiagoAbreu9">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/thiago-abreu-dos-santos-380113232">LinkedIn <span>↗</span></a><a href="https://www.lilybookclub.com.br">Lily's Club <span>↗</span></a><a href="#">YouTube <span>↗</span></a></div>
+      <p class="ct rv" data-t="ctH">Follow the journey.</p>
+      <p class="ctp rv" data-t="ctP">The code lives on GitHub and the videos are coming to YouTube. I update this page every week.</p>
+      <div class="links rv"><a href="https://github.com/ThiagoAbreu9">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/thiago-abreu-dos-santos-380113232">LinkedIn <span>↗</span></a><a href="https://www.lilybookclub.com.br">Lily's Club <span>↗</span></a><span class="soon">YouTube <em data-t="soon">soon</em></span></div>
     </div>
   </section>
-  <footer><span>© 2026 Thiago Abreu</span><span data-t="foot"></span></footer>
+  <footer><span>© 2026 Thiago Abreu</span><span data-t="foot">Manaus, Brazil · Computer Engineering, UFAM</span></footer>
 </main>
 
-<script>
-{
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const T = {
-  en: {
-    nNow: 'Now', nProj: 'Projects', nVid: 'Videos', nAbout: 'About', nFollow: 'Follow',
-    status: 'Building in public · updated weekly',
-    h1: 'Follow what I’m <span>building and learning.</span>',
-    lead: 'I’m Thiago, a Software Engineer at CESAR in Manaus, Brazil. Here I log my projects with <b>React, TypeScript and Node.js</b>, the roadmap of what I’m studying and the videos I’m about to publish on YouTube.',
-    cta1: 'See the roadmap', cta2: 'Upcoming videos', place: 'Manaus, Brazil',
-    nowH: 'What I’m focused on this month.',
-    upd: 'Updated December 4, 2026 · inspired by <a href="https://nownownow.com/about">/now pages</a>',
-    rmH: 'Where I’m heading, and what’s already behind me.',
-    pjH: 'Recent work, with the stack behind each one.',
-    vdH: 'Coming soon on YouTube: behind the scenes of my projects, with React, TypeScript and Node.',
-    abH: 'Where I come from: four years at CESAR, from the operating system to the browser.',
-    stH: 'The languages and tools I use every day.',
-    stN: 'Highlighted: what I use the most today.',
-    ctH: 'Follow the journey.',
-    ctP: 'Videos go out on YouTube and the code lives on GitHub. I update this page every week.',
-    foot: 'Manaus, Brazil · Computer Engineering, UFAM',
-    st: { done: 'done', now: 'now', next: 'later' }, of: (d, n) => `${d} of ${n} done`, feat: 'Featured',
-    vs: { script: 'scripting', rec: 'recording', plan: 'planned' }
-  },
-  pt: {
-    nNow: 'Agora', nProj: 'Projetos', nVid: 'Vídeos', nAbout: 'Sobre', nFollow: 'Acompanhar',
-    status: 'Construindo em público · atualizado toda semana',
-    h1: 'Acompanhe o que estou <span>construindo e aprendendo.</span>',
-    lead: 'Sou o Thiago, Software Engineer no CESAR, em Manaus. Aqui registro meus projetos com <b>React, TypeScript e Node.js</b>, o roadmap do que estou estudando e os vídeos que vou publicar no YouTube.',
-    cta1: 'Ver o roadmap', cta2: 'Próximos vídeos', place: 'Manaus, AM',
-    nowH: 'No que estou focado neste mês.',
-    upd: 'Atualizado em 4 de dezembro de 2026 · inspirado nas <a href="https://nownownow.com/about">páginas /now</a>',
-    rmH: 'Para onde estou indo, e o que já ficou para trás.',
-    pjH: 'Trabalho recente, com a stack de cada um.',
-    vdH: 'Em breve no YouTube: os bastidores dos meus projetos, com React, TypeScript e Node.',
-    abH: 'De onde venho: quatro anos no CESAR, do sistema operacional ao navegador.',
-    stH: 'As linguagens e ferramentas que uso no dia a dia.',
-    stN: 'Em destaque: o que mais uso hoje.',
-    ctH: 'Acompanhe a jornada.',
-    ctP: 'Os vídeos saem no YouTube e o código fica no GitHub. Atualizo esta página toda semana.',
-    foot: 'Manaus, AM · Engenharia da Computação, UFAM',
-    st: { done: 'feito', now: 'agora', next: 'depois' }, of: (d, n) => `${d} de ${n} feitos`, feat: 'Destaque',
-    vs: { script: 'roteiro', rec: 'gravando', plan: 'planejado' }
-  }
-};
-
-const NOW = [
-  { k: ['Building', 'Construindo'], t: ['New features for the Lily’s Club platform, like “invite friends” with a discount on the next meetup.', 'Novas funções na plataforma do Lily’s Club, como o “convidar amigos” com desconto no próximo encontro.'] },
-  { k: ['Studying', 'Estudando'], t: ['UFAM’s Web Academy: Express, containers, testing and continuous deployment. Plus English toward C1.', 'Web Academy da UFAM: Express, contêineres, testes e deploy contínuo. E inglês rumo ao C1.'] },
-  { k: ['Freelance', 'Freelance'], t: ['A WhatsApp CRM for a client: lead funnel, follow-ups and sales metrics.', 'Um CRM de WhatsApp para um cliente: funil de leads, follow-up e métricas de vendas.'] },
-  { k: ['Recording', 'Gravando'], t: ['The channel’s first videos, showing the behind the scenes of my projects.', 'Os primeiros vídeos do canal, mostrando os bastidores dos meus projetos.'] }
-];
-
-const t2 = (en, pt) => [en, pt];
-const RM = [
-  { label: t2('My journey', 'Minha jornada'), mods: [
-    [t2('Foundation', 'Base'), [[t2('Android internship at CESAR', 'Estágio Android no CESAR'), 'done'], [t2('Computer Engineering degree', 'Engenharia da Computação'), 'done'], [t2('English B2', 'Inglês B2'), 'done'], [t2('English C1', 'Inglês C1'), 'next']]],
-    [t2('Proof of work', 'Prova de trabalho'), [[t2('Lily’s Club live', 'Lily’s Club no ar'), 'done'], [t2('Invite friends on Lily’s', 'Convidar amigos no Lily'), 'now'], [t2('This website', 'Este site'), 'now'], [t2('Open source project', 'Projeto open source'), 'next']]],
-    [t2('Career', 'Carreira'), [[t2('Software Engineer at CESAR', 'Software Engineer no CESAR'), 'done'], [t2('YouTube channel live', 'Canal no YouTube no ar'), 'now'], [t2('Ten videos published', 'Dez vídeos publicados'), 'next'], [t2('My own product', 'Produto próprio'), 'next']]]
-  ] },
-  { label: t2('Web Academy', 'Web Academy'), mods: [
-    ['Front-end', [[t2('HTML, CSS and DOM', 'HTML, CSS e DOM'), 'done'], ['JavaScript', 'done'], ['Bootstrap', 'done'], ['React', 'now'], [t2('State management', 'Gerenciamento de estado'), 'next']]],
-    ['Back-end', [['Node.js', 'done'], ['TypeScript', 'done'], ['Express', 'now'], [t2('Databases', 'Banco de dados'), 'done'], ['REST APIs', 'done'], [t2('Sessions and auth', 'Sessões e autenticação'), 'next']]],
-    [t2('Delivery', 'Entrega'), [[t2('Version control', 'Controle de versão'), 'done'], [t2('Agile process', 'Processo ágil'), 'done'], [t2('Containers', 'Contêineres'), 'next'], [t2('Testing', 'Testes'), 'next'], [t2('CI and deploy', 'CI e deploy'), 'next'], [t2('Guided final project', 'Projeto prático guiado'), 'next']]]
-  ] },
-  { label: t2('Full-stack', 'Full-stack'), mods: [
-    ['Front-end', [['React', 'done'], ['TypeScript', 'done'], ['Vite', 'done'], ['Next.js App Router', 'now'], [t2('Testing with Vitest', 'Testes com Vitest'), 'next']]],
-    ['Back-end', [['Node.js', 'done'], ['Prisma', 'done'], ['Supabase', 'done'], [t2('Queues and jobs', 'Filas e jobs'), 'next']]],
-    [t2('Delivery', 'Entrega'), [[t2('Deploy on Vercel', 'Deploy na Vercel'), 'done'], ['Docker', 'now'], [t2('CI on GitHub', 'CI no GitHub'), 'now'], [t2('Observability', 'Observabilidade'), 'next']]]
-  ] }
-];
-
-const PJ = [
-  { n: 'Lily’s Club', d: t2('Website and platform for an in-person book club in Manaus: book of the month, past reads, FAQ, login and a meetup registration system with its own API.', 'Site e plataforma do clube do livro presencial de Manaus: livro do mês, acervo de leituras, FAQ, login e sistema de inscrição em encontros com API própria.'), t: ['React', 'Node.js', 'Prisma', 'Supabase', 'Vercel'], y: '2026', w: true, u: 'https://www.lilybookclub.com.br' },
-  { n: t2('AI-powered web app', 'App web com IA'), d: t2('Real-time predictive charts that support business decisions. Built at CESAR, private code.', 'Gráficos preditivos em tempo real para apoiar decisões de negócio. Trabalho no CESAR, código privado.'), t: ['React', 'TypeScript', 'REST'], y: '2025', u: '#about' },
-  { n: t2('React components for Mendix', 'Componentes React para Mendix'), d: t2('Custom widgets for data-heavy enterprise apps: an accordion and a filterable column selector.', 'Widgets próprios para apps corporativos com muitos dados: accordion e seletor de colunas com filtro.'), t: ['React', 'TypeScript', 'Mendix'], y: '2026', u: 'https://github.com/ThiagoAbreu9' }
-];
-
-const VD = [
-  [t2('How I built the Lily’s Club platform', 'Como construí a plataforma do Lily’s Club'), 'script'],
-  [t2('From Android to React: what changed in my career', 'Do Android ao React: o que mudou na minha carreira'), 'rec'],
-  [t2('Reusable React components with TypeScript and Vite', 'Componentes React reutilizáveis com TypeScript e Vite'), 'plan'],
-  [t2('An event registration API with Node.js and Prisma', 'API de inscrição em eventos com Node.js e Prisma'), 'plan'],
-  [t2('What I’m learning at UFAM’s Web Academy', 'O que estou aprendendo no Web Academy da UFAM'), 'plan'],
-  [t2('My development setup for 2027', 'Meu setup de desenvolvimento em 2027'), 'plan']
-];
-
-const XP = [
-  { when: t2('Aug 2024 – now', 'ago 2024 – hoje'), role: 'Software Engineer', tag: 'React, TypeScript, Node.js', where: t2('CESAR · full-time · hybrid', 'CESAR · tempo integral · híbrido'), pts: [
-    t2('Built from scratch an AI-integrated web app with real-time predictive charts that support business decisions.', 'Construí do zero uma aplicação web integrada a IA, com gráficos preditivos em tempo real para apoiar decisões de negócio.'),
-    t2('Developed React components for enterprise Mendix apps with large datasets, improving navigation and filtering.', 'Desenvolvi componentes React para aplicações Mendix corporativas com grande volume de dados, melhorando a navegação e os filtros.'),
-    t2('Built reusable UI components with React, TypeScript and Vite, cutting duplicated code and speeding up delivery.', 'Criei componentes de UI reutilizáveis com React, TypeScript e Vite, reduzindo código duplicado e acelerando entregas.'),
-    t2('Integrated REST APIs and application state in an agile team, with Jira and GitLab.', 'Integrei APIs REST e estado da aplicação num time ágil, com Jira e GitLab.')] },
-  { when: t2('Aug 2022 – Aug 2024', 'ago 2022 – ago 2024'), role: 'Software Engineering Intern', tag: 'Android, Java, Kotlin', where: t2('CESAR · internship', 'CESAR · estágio'), pts: [
-    t2('Developed and maintained embedded Android framework components at the operating-system level.', 'Desenvolvi e mantive componentes do framework Android embarcado, no nível do sistema operacional.'),
-    t2('Shipped changes through Gerrit code review, following the platform’s quality standards.', 'Entreguei mudanças por revisão de código no Gerrit, seguindo os padrões de qualidade da plataforma.')] },
-  { when: '2026 – 2027', role: 'Web Academy', tag: t2('full-stack training', 'capacitação full stack'), where: t2('IComp/UFAM in partnership with Motorola', 'IComp/UFAM em parceria com a Motorola'), pts: [
-    t2('Hands-on training in HTML, CSS, JavaScript, TypeScript, Node.js, Express, React, databases, REST APIs, containers, testing and continuous deployment, ending with a guided project.', 'Formação prática em HTML, CSS, JavaScript, TypeScript, Node.js, Express, React, bancos de dados, APIs REST, contêineres, testes e deploy contínuo, com um projeto guiado no fim.')] },
-  { when: t2('graduated 2026', 'concluído em 2026'), role: t2('Computer Engineering', 'Engenharia da Computação'), tag: '', where: t2('Federal University of Amazonas (UFAM)', 'Universidade Federal do Amazonas (UFAM)'), pts: [] }
-];
-
-const STK = [
-  [t2('Languages', 'Linguagens'), [['TypeScript', 1], ['JavaScript', 1], ['Java'], ['Kotlin'], ['SQL'], [t2('HTML & CSS', 'HTML e CSS')]]],
-  ['Front-end', [['React', 1], ['Vite'], [t2('State management', 'Gerenciamento de estado')], ['Bootstrap'], ['Mendix']]],
-  ['Back-end', [['Node.js', 1], ['Express'], ['REST APIs'], ['Prisma'], ['PostgreSQL'], ['Supabase']]],
-  [t2('Delivery', 'Entrega'), [[t2('Git, GitLab & Gerrit', 'Git, GitLab e Gerrit')], ['Docker'], [t2('Testing', 'Testes')], ['CI/CD'], ['Vercel'], [t2('Scrum & Jira', 'Scrum e Jira')]]]
-];
-
-let L = 'en', cur = 0;
-try { const s = localStorage.getItem('lang'); if (s === 'pt' || s === 'en') L = s; const r = localStorage.getItem('rm'); if (r !== null && RM[+r]) cur = +r; } catch (e) {}
-const tx = (v) => Array.isArray(v) ? v[L === 'en' ? 0 : 1] : v;
-
-let io;
-const watch = (root) => root.querySelectorAll('.rv:not(.in)').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
-
-const drawRM = () => {
-  const t = T[L];
-  $('#seg').innerHTML = RM.map((r, i) => `<button role="tab" aria-selected="${i === cur}" data-i="${i}">${esc(tx(r.label))}</button>`).join('');
-  const all = RM[cur].mods.flatMap((m) => m[1]);
-  const d = all.filter((x) => x[1] === 'done').length;
-  $('#pb').style.width = '0';
-  requestAnimationFrame(() => requestAnimationFrame(() => { $('#pb').style.width = Math.round(d / all.length * 100) + '%'; }));
-  $('#pt').textContent = t.of(d, all.length);
-  $('#mods').innerHTML = RM[cur].mods.map(([n, its], i) => `<div class="mod" style="--d:${i * .08}s"><h3>${esc(tx(n))}<small>${its.filter((x) => x[1] === 'done').length}/${its.length}</small></h3>${its.map(([v, s]) => `<div class="it ${s}"><span>${esc(tx(v))}</span><em>${t.st[s]}</em></div>`).join('')}</div>`).join('');
-};
-
-const render = () => {
-  const t = T[L];
-  document.documentElement.lang = L === 'en' ? 'en' : 'pt-BR';
-  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
-  document.querySelectorAll('[data-h]').forEach((el) => { el.innerHTML = t[el.dataset.h]; });
-  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
-  $('#nowl').innerHTML = NOW.map((n, i) => `<div class="rv${io ? '' : ' in'}" style="--d:${i * .06}s"><small>${esc(tx(n.k))}</small><p>${esc(tx(n.t))}</p></div>`).join('');
-  $('#pjs').innerHTML = PJ.map((p, i) => `<a class="pj rv${p.w ? ' wide' : ''}" style="--d:${i * .08}s" href="${p.u}"><div class="img">${p.w ? `<span class="badge">${t.feat}</span>` : ''}${esc(tx(p.n))}</div><h3>${esc(tx(p.n))} ↗<span>${p.y}</span></h3><p>${esc(tx(p.d))}</p><div class="tags">${p.t.map((x) => `<span>${esc(x)}</span>`).join('')}</div></a>`).join('');
-  $('#vg').innerHTML = VD.map(([v, s], i) => `<div class="vd rv" style="--d:${i * .06}s"><div class="th" style="--d:${i * .4}s"></div><h3>${esc(tx(v))}</h3><small><b>${t.vs[s]}</b></small></div>`).join('');
-  $('#xp').innerHTML = XP.map((x) => `<article class="xi rv"><time>${esc(tx(x.when))}</time><div><h3>${esc(tx(x.role))}${x.tag ? ` <span>· ${esc(tx(x.tag))}</span>` : ''}</h3><p class="where">${esc(tx(x.where))}</p>${x.pts.length ? `<ul>${x.pts.map((p) => `<li>${esc(tx(p))}</li>`).join('')}</ul>` : ''}</div></article>`).join('');
-  $('#stk').innerHTML = STK.map(([h, items], i) => `<div class="rv" style="--d:${i * .06}s"><h3>${esc(tx(h))}</h3><ul>${items.map(([v, k]) => `<li${k ? ' class="k"' : ''}>${esc(tx(v))}</li>`).join('')}</ul></div>`).join('');
-  drawRM();
-  watch(document);
-};
-
-if ('IntersectionObserver' in window) {
-  io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-}
-
-document.querySelector('.lang').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b || b.dataset.l === L) return;
-  L = b.dataset.l; try { localStorage.setItem('lang', L); } catch (er) {}
-  render();
-  document.querySelectorAll('.rv').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); });
-});
-$('#seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; try { localStorage.setItem('rm', cur); } catch (er) {} drawRM(); });
-
-const links = [...document.querySelectorAll('.menu a')];
-const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
-if (io) {
-  const nav = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const i = secs.indexOf(en.target); links.forEach((l, j) => l.classList.toggle('on', i === j)); } }), { rootMargin: '-45% 0px -50% 0px' });
-  secs.forEach((s) => s && nav.observe(s));
-}
-
-render();
-}
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

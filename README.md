@@ -1,15 +1,21 @@
 # thiagoabreu9.github.io
 
-Meu portfólio: o que estou construindo, o roadmap do que estou estudando e os próximos vídeos do canal no YouTube.
+Meu portfólio: o que estou construindo, o roadmap do que estou estudando e os próximos vídeos do canal no YouTube. Inglês como idioma padrão, com opção de português.
 
 Site: https://thiagoabreu9.github.io
 
 ## Como atualizar
 
-Tudo está em `index.html`. Os dados ficam em listas no fim do arquivo:
+1. Edite o conteúdo em `site.js` (as listas `NOW`, `RM`, `PJ`, `VD`, `XP`, `STK` e os textos em `T`, sempre em pares `[inglês, português]`).
+2. Para mudar layout ou estilo, edite `src/template.html`.
+3. Rode `node build.mjs` (Node 18+, sem dependências). Ele gera o `index.html` já com o conteúdo em inglês e a data de atualização.
+4. Faça commit e push na `main`. O GitHub Pages publica em cerca de um minuto.
 
-- `RM` — roadmap (trilhas, módulos e o estado de cada tópico: `done`, `now`, `next`)
-- `PJ` — projetos
-- `VD` — vídeos (título e estado: `roteiro`, `gravando`, `planejado`)
+O `index.html` gerado funciona mesmo sem JavaScript. No navegador, o `site.js` cuida da troca de idioma, das abas do roadmap e das animações.
 
-A seção "Agora" fica no HTML, perto do topo. Depois de editar, um commit na `main` publica o site pelo GitHub Pages.
+## Estrutura
+
+- `src/template.html` — layout, estilos e marcadores `{{...}}`
+- `site.js` — conteúdo, funções que montam o HTML e o comportamento no navegador
+- `build.mjs` — junta os dois e escreve o `index.html`
+- `index.html` — arquivo publicado (gerado, não edite à mão)
