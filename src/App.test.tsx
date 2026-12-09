@@ -20,6 +20,14 @@ describe('páginas (HTML do build)', () => {
     expect(html('/roadmap')).not.toContain('id="about"');
   });
 
+  it('home tem redes sociais e a aba de certificações', () => {
+    const h = html('/');
+    expect(h).toContain('href="https://www.instagram.com/thiagoabreu.dev/"');
+    expect(h).toContain('href="https://github.com/ThiagoAbreu9"');
+    expect(h).toContain('linkedin.com/in/thiago-abreu-dos-santos');
+    expect(h).toContain('Certifications');
+  });
+
   it('o menu leva às páginas e marca a atual', () => {
     const h = html('/roadmap');
     for (const r of routes) expect(h).toContain(`href="${r.path}"`);

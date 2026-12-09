@@ -30,6 +30,8 @@ export interface Experience {
   points: Text[];
 }
 
+export interface Certification { name: Text; detail: Text; issuer: Text; year?: string }
+
 export interface StackGroup { title: Text; items: { name: Text; main?: boolean }[] }
 
 export interface Link { label: string; url?: string }

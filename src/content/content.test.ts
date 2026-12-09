@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { experience, now, projects, roadmap, stack, trackProgress, videos } from './index';
+import { certifications, experience, links, now, projects, roadmap, stack, trackProgress, videos } from './index';
 import { strings } from '../i18n/strings';
 import type { Text } from './types';
 
@@ -18,6 +18,7 @@ describe('conteúdo', () => {
       ...videos.map((v) => v.title),
       ...experience.flatMap((x) => [x.when, x.role, x.where, ...x.points, ...(x.tag ? [x.tag] : [])]),
       ...stack.flatMap((g) => [g.title, ...g.items.map((i) => i.name)]),
+      ...certifications.flatMap((c) => [c.name, c.detail, c.issuer]),
     ];
     expect(texts.every(isFilled)).toBe(true);
   });
@@ -31,6 +32,11 @@ describe('conteúdo', () => {
     expect(p.total).toBe(17);
     expect(p.done).toBe(9);
     expect(p.percent).toBe(53);
+  });
+
+  it('redes sociais têm link https', () => {
+    expect(links.map((l) => l.label)).toEqual(['LinkedIn', 'GitHub', 'Instagram']);
+    expect(links.every((l) => l.url?.startsWith('https://'))).toBe(true);
   });
 
   it('trilha vazia não divide por zero', () => {
