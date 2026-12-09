@@ -3,7 +3,7 @@ import type { Lang, TopicState, VideoState } from '../content/types';
 /** Textos fixos da interface. Toda chave existe nos dois idiomas (o teste garante). */
 export const strings = {
   en: {
-    navNow: 'Now', navRoadmap: 'Roadmap', navProjects: 'Projects', navVideos: 'Videos', navAbout: 'About', navFollow: 'Follow',
+    navHome: 'Home', navNow: 'Now', navRoadmap: 'Roadmap', navProjects: 'Projects', navVideos: 'Videos', navAbout: 'About', navFollow: 'Follow',
     navLabel: 'Sections', langLabel: 'Language',
     status: 'Building in public · updated weekly',
     heroTitleA: 'Follow what I’m ', heroTitleB: 'building and learning.',
@@ -28,7 +28,7 @@ export const strings = {
     locale: 'en-US',
   },
   pt: {
-    navNow: 'Agora', navRoadmap: 'Roadmap', navProjects: 'Projetos', navVideos: 'Vídeos', navAbout: 'Sobre', navFollow: 'Acompanhar',
+    navHome: 'Início', navNow: 'Agora', navRoadmap: 'Roadmap', navProjects: 'Projetos', navVideos: 'Vídeos', navAbout: 'Sobre', navFollow: 'Acompanhar',
     navLabel: 'Seções', langLabel: 'Idioma',
     status: 'Construindo em público · atualizado toda semana',
     heroTitleA: 'Acompanhe o que estou ', heroTitleB: 'construindo e aprendendo.',

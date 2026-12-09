@@ -8,7 +8,7 @@ export const projects: Project[] = [
     description: t2('Real-time predictive charts that support business decisions. Built at CESAR, private code.', 'Gráficos preditivos em tempo real para apoiar decisões de negócio. Trabalho no CESAR, código privado.'),
     stack: ['React', 'TypeScript', 'REST'],
     year: '2025',
-    url: '#about',
+    url: '/about',
   },
   {
     name: t2('React components for Mendix', 'Componentes React para Mendix'),

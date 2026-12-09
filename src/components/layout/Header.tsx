@@ -1,19 +1,18 @@
-import { useActiveSection } from '../../hooks/useActiveSection';
 import { useLanguage } from '../../i18n/LanguageContext';
+import type { RoutePath } from '../../routes';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
-import { navIds, navItems } from './nav';
+import { navItems } from './nav';
 import styles from './Header.module.css';
 
-export function Header() {
+export function Header({ path }: { path: RoutePath }) {
   const { s } = useLanguage();
-  const active = useActiveSection(navIds);
   return (
     <header className={styles.header}>
       <div className={`wrap ${styles.bar}`}>
-        <a className={styles.logo} href="#top">Thiago Abreu</a>
+        <a className={styles.logo} href="/">Thiago Abreu</a>
         <nav className={styles.menu} aria-label={s.navLabel}>
           {navItems.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className={active === item.id ? styles.active : undefined} aria-current={active === item.id ? 'location' : undefined}>
+            <a key={item.path} href={item.path} className={path === item.path ? styles.active : undefined} aria-current={path === item.path ? 'page' : undefined}>
               {item.label(s)}
             </a>
           ))}

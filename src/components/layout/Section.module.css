@@ -1,4 +1,5 @@
 .section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); padding-block: var(--section-y); border-top: 1px solid var(--line); }
+.page { border-top: 0; padding-top: clamp(48px, 7vw, 88px); }
 .label { grid-column: 1 / 4; font-size: 14px; font-weight: 600; color: var(--ochre); margin: 10px 0 var(--space-3); align-self: start; }
 .body { grid-column: 4 / 13; }
 .title { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; font-weight: 600; letter-spacing: -.025em; margin: 0 0 var(--space-6); max-width: 760px; text-wrap: balance; }

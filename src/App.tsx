@@ -2,18 +2,23 @@ import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { About, Hero, Now, Projects, Roadmap, Stack } from './components/sections';
 import { LanguageProvider } from './i18n/LanguageContext';
+import type { RoutePath } from './routes';
 
-export function App() {
+function Page({ path }: { path: RoutePath }) {
+  switch (path) {
+    case '/roadmap': return <Roadmap page />;
+    case '/projects': return <Projects page />;
+    case '/about': return <><About page /><Stack /></>;
+    default: return <><Hero /><Now /></>;
+  }
+}
+
+export function App({ path = '/' }: { path?: RoutePath }) {
   return (
     <LanguageProvider>
-      <Header />
+      <Header path={path} />
       <main className="wrap">
-        <Hero />
-        <Now />
-        <Roadmap />
-        <Projects />
-        <About />
-        <Stack />
+        <Page path={path} />
         <Footer />
       </main>
     </LanguageProvider>

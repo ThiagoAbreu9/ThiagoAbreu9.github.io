@@ -20,8 +20,8 @@ export function Hero() {
           {s.heroLeadA}<b>{s.heroLeadB}</b>{s.heroLeadC}
         </p>
         <div className={`${styles.actions} rv`} ref={reveal} style={delay(.24)}>
-          <Button href="#roadmap">{s.ctaRoadmap}</Button>
-          <Button href="#projects" variant="outline">{s.ctaProjects}</Button>
+          <Button href="/roadmap">{s.ctaRoadmap}</Button>
+          <Button href="/projects" variant="outline">{s.ctaProjects}</Button>
         </div>
       </div>
       <div className={`${styles.picture} rv`} ref={reveal} style={delay(.12)}>

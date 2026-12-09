@@ -1,11 +1,10 @@
 import type { Strings } from '../../i18n/strings';
+import type { RoutePath } from '../../routes';
 
-/** Seções que aparecem no menu, na ordem da página. */
-export const navItems = [
-  { id: 'now', label: (s: Strings) => s.navNow },
-  { id: 'roadmap', label: (s: Strings) => s.navRoadmap },
-  { id: 'projects', label: (s: Strings) => s.navProjects },
-  { id: 'about', label: (s: Strings) => s.navAbout },
-] as const;
-
-export const navIds = navItems.map((n) => n.id);
+/** Páginas que aparecem no menu. */
+export const navItems: { path: RoutePath; label: (s: Strings) => string }[] = [
+  { path: '/', label: (s) => s.navHome },
+  { path: '/roadmap', label: (s) => s.navRoadmap },
+  { path: '/projects', label: (s) => s.navProjects },
+  { path: '/about', label: (s) => s.navAbout },
+];

@@ -8,14 +8,17 @@ interface Props {
   title: string;
   children: ReactNode;
   className?: string;
+  /** Na página própria da seção, o rótulo vira o h1. */
+  page?: boolean;
 }
 
 /** Seção padrão: rótulo à esquerda, frase-título e conteúdo à direita. */
-export function Section({ id, label, title, children, className = '' }: Props) {
+export function Section({ id, label, title, children, className = '', page = false }: Props) {
+  const Label = page ? 'h1' : 'h2';
   const reveal = useReveal();
   return (
-    <section id={id} className={`${styles.section} ${className}`}>
-      <h2 className={styles.label}>{label}</h2>
+    <section id={id} className={`${styles.section} ${page ? styles.page : ''} ${className}`}>
+      <Label className={styles.label}>{label}</Label>
       <div className={styles.body}>
         <p className={`${styles.title} rv`} ref={reveal}>{title}</p>
         {children}

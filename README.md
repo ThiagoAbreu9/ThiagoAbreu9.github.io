@@ -16,6 +16,10 @@ npm run build      # checa tipos, gera dist/client e pré-renderiza o HTML
 npm run preview    # serve o build em http://localhost:4173
 ```
 
+## Páginas
+
+Cada página tem o seu endereço: `/` (início, com o Agora), `/roadmap`, `/projects` e `/about` (experiência e stack). A lista fica em `src/routes.ts`; o build gera um HTML pronto para cada uma (`roadmap.html` etc.) e o `404.html`.
+
 ## Como atualizar o conteúdo
 
 Todo o conteúdo fica em `src/content/`, um arquivo por seção. Textos bilíngues são pares `t2('inglês', 'português')`; nomes iguais nos dois idiomas são strings simples.
@@ -54,7 +58,8 @@ src/
     ├── layout/              # Header, Footer, Section (rótulo + título + conteúdo)
     ├── ui/                  # Button, LanguageSwitch, StateBadge
     └── sections/            # Hero, Now, Roadmap/, Projects/, Videos, About/, Stack, Follow
-scripts/prerender.mjs        # injeta o HTML renderizado no index.html do build
+src/routes.ts                # páginas do site (endereço, título e descrição)
+scripts/prerender.mjs        # gera um HTML pronto para cada página + 404.html
 .github/workflows/deploy.yml # testes + build + deploy no GitHub Pages
 ```
 

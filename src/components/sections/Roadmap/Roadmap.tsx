@@ -11,7 +11,7 @@ import styles from './Roadmap.module.css';
 
 const isTrackIndex = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < roadmap.length;
 
-export function Roadmap() {
+export function Roadmap({ page = false }: { page?: boolean }) {
   const { s, t } = useLanguage();
   const reveal = useReveal();
   const [current, setCurrent] = usePersistentState('rm', 0, isTrackIndex);
@@ -19,7 +19,7 @@ export function Roadmap() {
   const { done, total, percent } = trackProgress(track);
 
   return (
-    <Section id="roadmap" label={s.navRoadmap} title={s.roadmapTitle}>
+    <Section id="roadmap" label={s.navRoadmap} title={s.roadmapTitle} page={page}>
       <div className="rv" ref={reveal}>
         <TrackTabs labels={roadmap.map((r) => t(r.label))} current={current} onChange={(i) => { setCurrent(i); trackEvent('roadmap_tab', { tab: roadmap[i].id }); }} />
         <ProgressBar key={track.id} percent={percent} label={s.progress(done, total)} />
