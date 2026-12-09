@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang, Text } from '../content/types';
 import { strings, type Strings } from './strings';
 import { setProperty, track } from '../lib/analytics';
@@ -24,11 +24,14 @@ export function LanguageProvider({ children, initial = 'en' }: { children: React
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'en' || saved === 'pt') setLangState(saved);
-    } catch { /* localStorage bloqueado: fica em inglês */ }
+      if (saved !== 'pt') document.documentElement.classList.remove('lang-pending');
+    } catch { document.documentElement.classList.remove('lang-pending'); /* localStorage bloqueado: fica em inglês */ }
   }, []);
 
-  useEffect(() => {
+  // Roda antes da pintura: troca o idioma e só então mostra a página (ver .lang-pending no global.css).
+  useLayoutEffect(() => {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    if (lang === 'pt') document.documentElement.classList.remove('lang-pending');
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {

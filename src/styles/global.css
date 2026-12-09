@@ -7,6 +7,9 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; }
 
+/* Quem escolheu PT: esconde a página até o React trocar o idioma, para não piscar o inglês pré-renderizado. */
+.lang-pending body { visibility: hidden; }
+
 .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
 
 /* Animação de entrada (ver hooks/useReveal). Só esconde quando há JS. */
