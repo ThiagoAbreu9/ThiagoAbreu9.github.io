@@ -18,6 +18,7 @@
 
   --font: Geist, system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
+  --display: 'DM Serif Display', Georgia, serif;
 
   --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px;
   --gutter: clamp(20px, 5vw, 48px);
