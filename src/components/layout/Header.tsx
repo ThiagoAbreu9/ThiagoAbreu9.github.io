@@ -11,11 +11,14 @@ export function Header({ path }: { path: RoutePath }) {
       <div className={`wrap ${styles.bar}`}>
         <a className={styles.logo} href="/">Thiago Abreu</a>
         <nav className={styles.menu} aria-label={s.navLabel}>
-          {navItems.map((item) => (
-            <a key={item.path} href={item.path} className={path === item.path ? styles.active : undefined} aria-current={path === item.path ? 'page' : undefined}>
+          {navItems.map((item) => {
+            const on = path === item.path && !item.href.includes('#');
+            return (
+            <a key={item.href} href={item.href} className={on ? styles.active : undefined} aria-current={on ? 'page' : undefined}>
               {item.label(s)}
             </a>
-          ))}
+            );
+          })}
         </nav>
         <LanguageSwitch />
       </div>

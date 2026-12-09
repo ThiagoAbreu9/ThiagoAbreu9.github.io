@@ -6,24 +6,24 @@ import { matchRoute, routes } from './routes';
 const html = (path: Parameters<typeof App>[0]['path']) => renderToString(<App path={path} />);
 
 describe('páginas (HTML do build)', () => {
-  it('home tem o topo e o Agora, em inglês por padrão', () => {
+  it('home tem topo, Agora, resumos com botão, Sobre e Stack, em inglês por padrão', () => {
     const h = html('/');
-    expect(h).toContain('id="now"');
+    for (const id of ['now', 'roadmap', 'projects', 'about', 'stack']) expect(h).toContain(`id="${id}"`);
     expect(h).toContain('Follow what I’m');
-    expect(h).not.toContain('id="roadmap"');
+    expect(h).toMatch(/href="\/roadmap"[^>]*>See the full roadmap/);
+    expect(h).toMatch(/href="\/projects"[^>]*>See the projects/);
   });
 
   it('cada página tem a sua seção e um h1', () => {
     expect(html('/roadmap')).toMatch(/<h1[^>]*>Roadmap<\/h1>/);
-    expect(html('/projects')).toContain('id="projects"');
-    const about = html('/about');
-    expect(about).toContain('id="about"');
-    expect(about).toContain('id="stack"');
+    expect(html('/projects')).toMatch(/<h1[^>]*>Projects<\/h1>/);
+    expect(html('/roadmap')).not.toContain('id="about"');
   });
 
   it('o menu leva às páginas e marca a atual', () => {
     const h = html('/roadmap');
     for (const r of routes) expect(h).toContain(`href="${r.path}"`);
+    expect(h).toContain('href="/#about"');
     expect(h).toMatch(/href="\/roadmap"[^>]*aria-current="page"/);
   });
 
@@ -45,7 +45,8 @@ describe('páginas (HTML do build)', () => {
 
   it('endereços: barra final, .html e desconhecido', () => {
     expect(matchRoute('/roadmap/').path).toBe('/roadmap');
-    expect(matchRoute('/about.html').path).toBe('/about');
+    expect(matchRoute('/projects.html').path).toBe('/projects');
+    expect(matchRoute('/about').path).toBe('/');
     expect(matchRoute('/nada').path).toBe('/');
   });
 });

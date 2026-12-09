@@ -6,3 +6,5 @@ export { Videos } from './Videos/Videos';
 export { About } from './About/About';
 export { Stack } from './Stack/Stack';
 export { Follow } from './Follow/Follow';
+export { RoadmapTeaser } from './Teasers/RoadmapTeaser';
+export { ProjectsTeaser } from './Teasers/ProjectsTeaser';

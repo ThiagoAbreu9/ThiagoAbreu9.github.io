@@ -18,7 +18,7 @@ npm run preview    # serve o build em http://localhost:4173
 
 ## Páginas
 
-Cada página tem o seu endereço: `/` (início, com o Agora), `/roadmap`, `/projects` e `/about` (experiência e stack). A lista fica em `src/routes.ts`; o build gera um HTML pronto para cada uma (`roadmap.html` etc.) e o `404.html`.
+Cada página tem o seu endereço: `/` (início: Agora, resumos do roadmap e dos projetos com botão para a página completa, Sobre e Stack), `/roadmap` e `/projects`. A lista fica em `src/routes.ts`; o build gera um HTML pronto para cada uma (`roadmap.html` etc.) e o `404.html`.
 
 ## Como atualizar o conteúdo
 
