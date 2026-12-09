@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles/global.css';
+import { initAnalytics } from './lib/analytics';
 
 const container = document.getElementById('root')!;
 const app = <StrictMode><App /></StrictMode>;
@@ -11,3 +12,4 @@ if (container.hasChildNodes() && container.firstChild?.nodeType !== Node.COMMENT
 else createRoot(container).render(app);
 
 window.__SITE_READY__ = true;
+initAnalytics();

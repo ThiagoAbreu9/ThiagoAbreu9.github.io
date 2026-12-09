@@ -2,6 +2,7 @@ import { roadmap, trackProgress } from '../../../content';
 import { useReveal } from '../../../hooks/useReveal';
 import { usePersistentState } from '../../../hooks/usePersistentState';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { track as trackEvent } from '../../../lib/analytics';
 import { Section } from '../../layout/Section';
 import { ProgressBar } from './ProgressBar';
 import { RoadmapModule } from './RoadmapModule';
@@ -20,11 +21,11 @@ export function Roadmap() {
   return (
     <Section id="roadmap" label={s.navRoadmap} title={s.roadmapTitle}>
       <div className="rv" ref={reveal}>
-        <TrackTabs labels={roadmap.map((r) => t(r.label))} current={current} onChange={setCurrent} />
+        <TrackTabs labels={roadmap.map((r) => t(r.label))} current={current} onChange={(i) => { setCurrent(i); trackEvent('roadmap_tab', { tab: roadmap[i].id }); }} />
         <ProgressBar key={track.id} percent={percent} label={s.progress(done, total)} />
       </div>
       <div className={styles.modules} id="roadmap-panel" role="tabpanel" aria-labelledby={`track-tab-${current}`}>
-        {track.modules.map((m, i) => <RoadmapModule key={`${track.id}-${i}`} module={m} delay={i * 0.08} />)}
+        {track.modules.map((m, i) => <RoadmapModule key={`${track.id}-${i}`} module={m} index={i} delay={i * 0.06} />)}
       </div>
     </Section>
   );

@@ -1,1 +1,3 @@
-.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-5) var(--space-4); }
+.modules { position: relative; display: flex; flex-direction: column; gap: 56px; padding-block: var(--space-1); }
+.modules::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+@media (max-width: 760px) { .modules { gap: var(--space-5); } .modules::before { display: none; } }

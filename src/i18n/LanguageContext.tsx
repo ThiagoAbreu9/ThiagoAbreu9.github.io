@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang, Text } from '../content/types';
 import { strings, type Strings } from './strings';
+import { setProperty, track } from '../lib/analytics';
 
 const STORAGE_KEY = 'lang';
 
@@ -33,6 +34,8 @@ export function LanguageProvider({ children, initial = 'en' }: { children: React
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignorado */ }
+    track('lang_change', { lang: next });
+    setProperty({ lang: next });
   }, []);
 
   const value = useMemo<LanguageValue>(() => ({

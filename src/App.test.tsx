@@ -6,7 +6,7 @@ describe('App (HTML do build)', () => {
   const html = renderToString(<App />);
 
   it('renderiza todas as seções do menu', () => {
-    for (const id of ['now', 'roadmap', 'projects', 'videos', 'about', 'follow']) expect(html).toContain(`id="${id}"`);
+    for (const id of ['now', 'roadmap', 'projects', 'about']) expect(html).toContain(`id="${id}"`);
   });
 
   it('sai em inglês por padrão', () => {
@@ -14,9 +14,15 @@ describe('App (HTML do build)', () => {
     expect(html).not.toContain('Acompanhe o que estou');
   });
 
-  it('marca o YouTube como "em breve", sem link', () => {
-    const text = html.replace(/<!-- -->/g, '');
-    expect(text).toContain('YouTube <em>soon</em>');
-    expect(text).not.toMatch(/href="[^"]*youtube/i);
+  it('não mostra vídeos nem a seção de acompanhar por enquanto', () => {
+    expect(html).not.toContain('id="videos"');
+    expect(html).not.toContain('id="follow"');
+    expect(html).not.toMatch(/youtube/i);
+  });
+
+  it('roadmap só com Web Academy e IA aplicada', () => {
+    expect(html).toContain('Web Academy');
+    expect(html).toContain('Applied AI');
+    expect(html).not.toContain('My journey');
   });
 });

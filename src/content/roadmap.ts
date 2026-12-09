@@ -5,30 +5,6 @@ const topic = (title: Text, state: TopicState) => ({ title, state });
 
 export const roadmap: RoadmapTrack[] = [
   {
-    id: 'journey',
-    label: t2('My journey', 'Minha jornada'),
-    modules: [
-      { title: t2('Foundation', 'Base'), topics: [
-        topic(t2('Android internship at CESAR', 'Estágio Android no CESAR'), 'done'),
-        topic(t2('Computer Engineering degree', 'Engenharia da Computação'), 'done'),
-        topic(t2('English B2', 'Inglês B2'), 'done'),
-        topic(t2('English C1', 'Inglês C1'), 'next'),
-      ] },
-      { title: t2('Proof of work', 'Prova de trabalho'), topics: [
-        topic(t2('Lily’s Club live', 'Lily’s Club no ar'), 'done'),
-        topic(t2('Invite friends on Lily’s', 'Convidar amigos no Lily'), 'now'),
-        topic(t2('This website', 'Este site'), 'now'),
-        topic(t2('Open source project', 'Projeto open source'), 'next'),
-      ] },
-      { title: t2('Career', 'Carreira'), topics: [
-        topic(t2('Software Engineer at CESAR', 'Software Engineer no CESAR'), 'done'),
-        topic(t2('YouTube channel live', 'Canal no YouTube no ar'), 'now'),
-        topic(t2('Ten videos published', 'Dez vídeos publicados'), 'next'),
-        topic(t2('My own product', 'Produto próprio'), 'next'),
-      ] },
-    ],
-  },
-  {
     id: 'web-academy',
     label: 'Web Academy',
     modules: [
@@ -58,27 +34,57 @@ export const roadmap: RoadmapTrack[] = [
     ],
   },
   {
-    id: 'full-stack',
-    label: 'Full-stack',
+    id: 'applied-ai',
+    label: t2('Applied AI', 'IA aplicada'),
     modules: [
-      { title: 'Front-end', topics: [
-        topic('React', 'done'),
-        topic('TypeScript', 'done'),
-        topic('Vite', 'done'),
-        topic('Next.js App Router', 'now'),
-        topic(t2('Testing with Vitest', 'Testes com Vitest'), 'next'),
+      { title: t2('Fundamentals', 'Fundamentos'), topics: [
+        topic(t2('Tokens and context window', 'Tokens e janela de contexto'), 'next'),
+        topic('Prompting', 'done'),
+        topic(t2('Structured output with Zod', 'Saída estruturada com Zod'), 'now'),
+        topic('Embeddings', 'next'),
+        topic(t2('Hallucination and limits', 'Alucinação e limites'), 'next'),
+        topic(t2('Project: a typed AI endpoint in Node', 'Projeto: endpoint de IA tipado em Node'), 'next'),
       ] },
-      { title: 'Back-end', topics: [
-        topic('Node.js', 'done'),
-        topic('Prisma', 'done'),
-        topic('Supabase', 'done'),
-        topic(t2('Queues and jobs', 'Filas e jobs'), 'next'),
+      { title: 'RAG', topics: [
+        topic('Chunking', 'next'),
+        topic(t2('Vector search with pgvector', 'Busca vetorial com pgvector'), 'next'),
+        topic(t2('Hybrid search', 'Busca híbrida'), 'next'),
+        topic('Reranking', 'next'),
+        topic(t2('Citations', 'Citações'), 'next'),
+        topic(t2('Project: RAG over a knowledge base', 'Projeto: RAG numa base de conhecimento'), 'next'),
       ] },
-      { title: t2('Delivery', 'Entrega'), topics: [
-        topic(t2('Deploy on Vercel', 'Deploy na Vercel'), 'done'),
-        topic('Docker', 'now'),
-        topic(t2('CI on GitHub', 'CI no GitHub'), 'now'),
+      { title: t2('Agents', 'Agentes'), topics: [
+        topic('Tool use', 'next'),
+        topic('MCP', 'next'),
+        topic('Workflows', 'next'),
+        topic('Human-in-the-loop', 'next'),
+        topic(t2('Project: an MCP server for the RAG', 'Projeto: servidor MCP para o RAG'), 'next'),
+      ] },
+      { title: 'Evals', topics: [
+        topic('Golden set', 'next'),
+        topic('LLM-as-judge', 'next'),
+        topic(t2('Evals in CI', 'Evals no CI'), 'next'),
+        topic(t2('Project: evals for the RAG', 'Projeto: evals do RAG'), 'next'),
+      ] },
+      { title: t2('Cost and latency', 'Custo e latência'), topics: [
+        topic(t2('Choosing the model', 'Escolha de modelo'), 'next'),
+        topic('Streaming', 'next'),
+        topic('Prompt caching', 'next'),
+        topic('Batch', 'next'),
+        topic(t2('Project: cut cost and latency', 'Projeto: cortar custo e latência'), 'next'),
+      ] },
+      { title: t2('Security', 'Segurança'), topics: [
+        topic('Prompt injection', 'next'),
+        topic(t2('Tool permissions', 'Permissões de tools'), 'next'),
+        topic('Guardrails', 'next'),
+        topic(t2('Personal data (PII)', 'Dados pessoais (PII)'), 'next'),
+        topic(t2('Project: attack my own agent', 'Projeto: atacar o próprio agente'), 'next'),
+      ] },
+      { title: t2('Production', 'Produção'), topics: [
         topic(t2('Observability', 'Observabilidade'), 'next'),
+        topic(t2('Retries and fallbacks', 'Retries e fallbacks'), 'next'),
+        topic(t2('Rate limits and queues', 'Rate limits e filas'), 'next'),
+        topic(t2('Project: the RAG in production', 'Projeto: RAG em produção'), 'next'),
       ] },
     ],
   },

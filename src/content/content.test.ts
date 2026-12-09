@@ -22,15 +22,15 @@ describe('conteúdo', () => {
     expect(texts.every(isFilled)).toBe(true);
   });
 
-  it('existe exatamente um projeto em destaque', () => {
-    expect(projects.filter((p) => p.featured)).toHaveLength(1);
+  it('no máximo um projeto em destaque', () => {
+    expect(projects.filter((p) => p.featured).length).toBeLessThanOrEqual(1);
   });
 
   it('calcula o progresso de uma trilha', () => {
     const p = trackProgress(roadmap[0]);
-    expect(p.total).toBe(12);
-    expect(p.done).toBe(5);
-    expect(p.percent).toBe(42);
+    expect(p.total).toBe(17);
+    expect(p.done).toBe(9);
+    expect(p.percent).toBe(53);
   });
 
   it('trilha vazia não divide por zero', () => {

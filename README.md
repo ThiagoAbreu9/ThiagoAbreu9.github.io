@@ -1,6 +1,6 @@
 # thiagoabreu9.github.io
 
-Meu portfólio: o que estou construindo, o roadmap do que estou estudando e os próximos vídeos do canal no YouTube. Inglês como padrão, com opção de português.
+Meu portfólio: o que estou construindo e o roadmap do que estou estudando (Web Academy e IA aplicada). Inglês como padrão, com opção de português.
 
 **Site:** https://thiagoabreu9.github.io
 
@@ -25,12 +25,16 @@ Todo o conteúdo fica em `src/content/`, um arquivo por seção. Textos bilíngu
 | `now.ts` | Seção Now (o primeiro item fica em destaque) |
 | `roadmap.ts` | Trilhas, módulos e estado de cada tópico: `done`, `now`, `next` |
 | `projects.ts` | Projetos (`featured: true` ocupa a largura toda) |
-| `videos.ts` | Próximos vídeos e estado: `script`, `rec`, `plan` |
+| `videos.ts` | Próximos vídeos (seção fora da página por enquanto) |
 | `experience.ts` | Linha do tempo da seção About |
 | `stack.ts` | Tecnologias (`main: true` destaca) |
-| `links.ts` | Links do rodapé (sem `url` = "em breve") |
+| `links.ts` | Links da seção Follow (fora da página por enquanto) |
 
 Textos fixos da interface (títulos, botões) ficam em `src/i18n/strings.ts`. Os testes falham se faltar uma tradução.
+
+## Observabilidade
+
+`src/lib/analytics.ts` liga o PostHog sem cookies (mapa de calor, cliques em links, abas do roadmap e troca de idioma). Fica desligado até você colar a chave pública do projeto (`phc_...`) em `POSTHOG_KEY`.
 
 Depois de editar, faça commit na `main`: o GitHub Actions roda os testes, faz o build e publica no GitHub Pages.
 

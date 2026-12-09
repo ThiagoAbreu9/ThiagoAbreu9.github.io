@@ -21,7 +21,7 @@ export function Hero() {
         </p>
         <div className={`${styles.actions} rv`} ref={reveal} style={delay(.24)}>
           <Button href="#roadmap">{s.ctaRoadmap}</Button>
-          <Button href="#videos" variant="outline">{s.ctaVideos}</Button>
+          <Button href="#projects" variant="outline">{s.ctaProjects}</Button>
         </div>
       </div>
       <div className={`${styles.picture} rv`} ref={reveal} style={delay(.12)}>
