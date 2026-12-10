@@ -28,6 +28,15 @@ describe('páginas (HTML do build)', () => {
     expect(h).toContain('Certifications');
   });
 
+  it('todas as páginas têm as redes sociais no rodapé', () => {
+    for (const r of routes) {
+      const footer = html(r.path).split('<footer')[1] ?? '';
+      expect(footer).toContain('instagram.com/thiagoabreu.dev');
+      expect(footer).toContain('github.com/ThiagoAbreu9');
+      expect(footer).toContain('linkedin.com/in/');
+    }
+  });
+
   it('o menu leva às páginas e marca a atual', () => {
     const h = html('/roadmap');
     for (const r of routes) expect(h).toContain(`href="${r.path}"`);
