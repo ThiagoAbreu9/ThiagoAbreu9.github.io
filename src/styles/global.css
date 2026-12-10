@@ -3,6 +3,13 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+/* Fundo com gradiente suave nas cores do site (azul-claro e bege), preso à tela. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55rem 38rem at 8% -8%, color-mix(in srgb, var(--sky) 70%, transparent), transparent 70%),
+    radial-gradient(48rem 34rem at 100% 12%, color-mix(in srgb, var(--beige) 85%, transparent), transparent 70%),
+    radial-gradient(60rem 42rem at 45% 115%, color-mix(in srgb, var(--sky) 45%, transparent), transparent 72%),
+    var(--bg); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; }
