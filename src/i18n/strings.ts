@@ -5,7 +5,7 @@ export const strings = {
   en: {
     navHome: 'Home', navNow: 'Now', navRoadmap: 'Roadmap', navProjects: 'Projects', navVideos: 'Videos', navAbout: 'About', navFollow: 'Follow',
     navLabel: 'Sections', langLabel: 'Language',
-    status: 'Building in public · updated weekly',
+    status: 'Open to remote roles · building in public',
     heroTitleA: 'Follow what I’m ', heroTitleB: 'building and learning.',
     heroLeadA: 'I’m Thiago, a Software Engineer at CESAR in Manaus, Brazil. Here I log my projects with ',
     heroLeadB: 'React, TypeScript and Node.js',
@@ -33,7 +33,7 @@ export const strings = {
   pt: {
     navHome: 'Início', navNow: 'Agora', navRoadmap: 'Roadmap', navProjects: 'Projetos', navVideos: 'Vídeos', navAbout: 'Sobre', navFollow: 'Acompanhar',
     navLabel: 'Seções', langLabel: 'Idioma',
-    status: 'Construindo em público · atualizado toda semana',
+    status: 'Aberto a vagas remotas · construindo em público',
     heroTitleA: 'Acompanhe o que estou ', heroTitleB: 'construindo e aprendendo.',
     heroLeadA: 'Sou o Thiago, Software Engineer no CESAR, em Manaus. Aqui registro meus projetos com ',
     heroLeadB: 'React, TypeScript e Node.js',

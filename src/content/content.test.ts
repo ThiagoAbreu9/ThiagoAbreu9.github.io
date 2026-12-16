@@ -34,9 +34,9 @@ describe('conteúdo', () => {
     expect(p.percent).toBe(53);
   });
 
-  it('redes sociais têm link https', () => {
-    expect(links.map((l) => l.label)).toEqual(['LinkedIn', 'GitHub', 'Instagram']);
-    expect(links.every((l) => l.url?.startsWith('https://'))).toBe(true);
+  it('redes sociais têm link https e o e-mail tem mailto', () => {
+    expect(links.map((l) => l.label)).toEqual(['LinkedIn', 'GitHub', 'Instagram', 'E-mail']);
+    expect(links.every((l) => l.url?.startsWith(l.label === 'E-mail' ? 'mailto:' : 'https://'))).toBe(true);
   });
 
   it('trilha vazia não divide por zero', () => {

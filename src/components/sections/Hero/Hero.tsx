@@ -26,7 +26,7 @@ export function Hero() {
         </div>
         <nav className={`${styles.social} rv`} ref={reveal} style={delay(.3)} aria-label={s.socialLabel}>
           {links.filter((l) => l.url).map((l) => (
-            <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
+            <a key={l.label} href={l.url} {...(l.url?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label} <span aria-hidden="true">↗</span></a>
           ))}
         </nav>
       </div>
