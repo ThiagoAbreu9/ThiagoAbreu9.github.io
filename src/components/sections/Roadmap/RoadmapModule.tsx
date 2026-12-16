@@ -5,7 +5,7 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import styles from './RoadmapModule.module.css';
 import { delay as delayStyle } from '../../../lib/style';
 
-interface Wire { d: string; active: boolean }
+interface Wire { d: string; state?: string }
 
 /** Mede a posição de cada tópico e desenha uma curva até o módulo central. */
 function useWires(row: React.RefObject<HTMLDivElement | null>, deps: unknown[]) {
@@ -26,7 +26,7 @@ function useWires(row: React.RefObject<HTMLDivElement | null>, deps: unknown[]) 
           const y = li.offsetTop + li.offsetHeight / 2;
           const x = left ? li.offsetLeft + li.offsetWidth : li.offsetLeft;
           const x2 = left ? hl : hr, c = (x2 - x) * 0.55;
-          next.push({ d: `M${x} ${y}C${x + c} ${y} ${x2 - c} ${hy} ${x2} ${hy}`, active: li.dataset.state === 'now' });
+          next.push({ d: `M${x} ${y}C${x + c} ${y} ${x2 - c} ${hy} ${x2} ${hy}`, state: li.dataset.state });
         });
       });
       setBox({ w: el.offsetWidth, h: el.offsetHeight });
@@ -69,7 +69,7 @@ export function RoadmapModule({ module, index, delay }: { module: Module; index:
   return (
     <div className={styles.row} ref={row} style={delayStyle(delay)}>
       <svg className={styles.wires} viewBox={`0 0 ${box.w || 1} ${box.h || 1}`} aria-hidden="true">
-        {wires.map((w, i) => <path key={i} d={w.d} className={w.active ? styles.active : undefined} />)}
+        {wires.map((w, i) => <path key={i} d={w.d} className={w.state === 'now' ? styles.active : w.state === 'done' ? styles.finished : undefined} />)}
       </svg>
       {list(module.topics.slice(0, half), 'l')}
       <h3 className={`${styles.hub} ${styles['hub-' + state]}`} data-hub>
