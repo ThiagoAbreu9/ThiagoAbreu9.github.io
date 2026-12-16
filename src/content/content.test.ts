@@ -30,8 +30,8 @@ describe('conteúdo', () => {
   it('calcula o progresso de uma trilha', () => {
     const p = trackProgress(roadmap[0]);
     expect(p.total).toBe(17);
-    expect(p.done).toBe(9);
-    expect(p.percent).toBe(53);
+    expect(p.done).toBe(10);
+    expect(p.percent).toBe(59);
   });
 
   it('redes sociais têm link https e o e-mail tem mailto', () => {

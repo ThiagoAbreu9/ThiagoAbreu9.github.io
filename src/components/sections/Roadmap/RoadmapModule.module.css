@@ -4,14 +4,15 @@
 
 .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .wires path { fill: none; stroke: color-mix(in srgb, var(--mute) 40%, transparent); stroke-width: 1.25; }
+.wires path.finished { stroke: var(--done-fill); stroke-width: 1.5; }
 .wires path.active { stroke: var(--blue); stroke-width: 1.5; }
 
 .side { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .side li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-size: 15px; font-weight: 500; line-height: 1.35; transition: border-color .2s; }
 .side li:hover { border-color: var(--ink); }
-.side em { font: normal 12px var(--mono); white-space: nowrap; color: var(--mute); }
-.done span { color: var(--mute); }
-.done em { color: var(--blue); }
+.side em { flex: none; font: normal 12px var(--mono); white-space: nowrap; color: var(--mute); }
+.side .done { border-color: var(--done-line); background: var(--done-bg); }
+.done span, .side .done em { color: var(--done-ink); }
 .now { border-color: var(--blue) !important; background: color-mix(in srgb, var(--sky) 30%, var(--bg)) !important; }
 .now span { color: var(--sky-ink); }
 .now em { color: var(--on-beige); background: var(--beige); border-radius: var(--radius-pill); padding: 2px 8px; font-weight: 500; }
@@ -23,8 +24,9 @@
 .hub small { font-weight: 400; letter-spacing: 0; color: var(--mute); }
 .hub-now { border-color: var(--ochre); color: var(--ochre); }
 .hub-now b { background: var(--beige); color: var(--on-beige); }
-.hub-done { border-color: var(--blue); color: var(--blue); }
-.hub-done b { background: var(--sky); color: var(--sky-ink); }
+.hub-done { border-color: var(--done-line); background: var(--done-bg); color: var(--done-ink); }
+.hub-done b { background: var(--done-line); color: var(--done-ink); }
+.hub-done small { color: var(--done-ink); }
 
 @media (max-width: 760px) {
   .row { --wires: off; grid-template-columns: minmax(0, 1fr); }

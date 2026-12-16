@@ -15,6 +15,11 @@
   --on-beige: light-dark(#4F3B15, #EFE6D8);
   --navy: #14243A;
   --success: #1F9D63;
+  /* Concluído: verde-claro no fundo, verde-escuro no texto. */
+  --done-bg: light-dark(#E2F6EA, #12352A);
+  --done-line: light-dark(#9ED9B8, #2C6B50);
+  --done-fill: light-dark(#6CC795, #4FB582);
+  --done-ink: light-dark(#17603C, #A6E3C2);
 
   --font: Geist, system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;

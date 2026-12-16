@@ -18,10 +18,10 @@ export const roadmap: RoadmapTrack[] = [
       { title: 'Back-end', topics: [
         topic('Node.js', 'done'),
         topic('TypeScript', 'done'),
-        topic('Express', 'now'),
+        topic('Express', 'done'),
         topic(t2('Databases', 'Banco de dados'), 'done'),
         topic('REST APIs', 'done'),
-        topic(t2('Sessions and auth', 'Sessões e autenticação'), 'next'),
+        topic(t2('Cookies, sessions and auth', 'Cookies, sessões e autenticação'), 'now'),
       ] },
       { title: t2('Delivery', 'Entrega'), topics: [
         topic(t2('Version control', 'Controle de versão'), 'done'),
