@@ -34,6 +34,7 @@ describe('páginas (HTML do build)', () => {
       expect(footer).toContain('instagram.com/thiagoabreu.dev');
       expect(footer).toContain('github.com/ThiagoAbreu9');
       expect(footer).toContain('linkedin.com/in/');
+      expect(footer).toContain('href="mailto:');
     }
   });
 
