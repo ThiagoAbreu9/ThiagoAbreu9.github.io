@@ -12,8 +12,8 @@ export const roadmap: RoadmapTrack[] = [
         topic(t2('HTML, CSS and DOM', 'HTML, CSS e DOM'), 'done'),
         topic('JavaScript', 'done'),
         topic('Bootstrap', 'done'),
-        topic('React', 'now'),
-        topic(t2('State management', 'Gerenciamento de estado'), 'next'),
+        topic('React', 'done'),
+        topic(t2('State management', 'Gerenciamento de estado'), 'done'),
       ] },
       { title: 'Back-end', topics: [
         topic('Node.js', 'done'),
